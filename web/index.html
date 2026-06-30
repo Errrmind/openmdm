@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenMDM • Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style> body { background: linear-gradient(135deg, #0f172a, #1e2937); } .card { transition: transform 0.2s; } .card:hover { transform: translateY(-4px); } </style>
+</head>
+<body class="text-slate-200">
+<div class="max-w-7xl mx-auto p-8">
+    <div class="flex justify-between items-center mb-10">
+        <div class="flex items-center gap-x-4">
+            <i class="fa-solid fa-shield-halved text-emerald-400 text-5xl"></i>
+            <div>
+                <h1 class="text-5xl font-bold tracking-tighter">OpenMDM</h1>
+                <p class="text-emerald-400 text-sm">Linux Device Fleet • 42 devices online</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-x-3">
+            <div class="px-4 py-1.5 bg-emerald-500/10 text-emerald-400 rounded-full text-sm flex items-center gap-x-2">
+                <i class="fa-solid fa-circle text-xs animate-pulse"></i> ALL SYSTEMS NOMINAL
+            </div>
+            <button onclick="window.location.reload()" class="px-5 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-sm flex items-center gap-x-2">
+                <i class="fa-solid fa-sync"></i> <span>Refresh</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Devices -->
+        <div class="lg:col-span-2 bg-slate-900/70 border border-slate-800 rounded-3xl p-8 card">
+            <div class="flex justify-between mb-6">
+                <h2 class="text-2xl font-semibold flex items-center gap-x-3"><i class="fa-solid fa-laptop"></i> Devices</h2>
+                <span class="text-xs px-3 py-1 bg-slate-800 rounded-full self-center">12 online</span>
+            </div>
+            <div class="space-y-3">
+                <div class="flex items-center justify-between p-4 bg-slate-950/60 rounded-2xl">
+                    <div class="flex items-center gap-x-4">
+                        <i class="fa-solid fa-desktop text-emerald-400"></i>
+                        <div><div class="font-medium">workstation-01</div><div class="text-xs text-slate-500">uuid: a1b2c3... • Ubuntu 24.04</div></div>
+                    </div>
+                    <div class="flex items-center gap-x-4">
+                        <span class="px-3 py-1 text-xs bg-emerald-500/10 text-emerald-400 rounded-full">98% compliant</span>
+                        <button onclick="queueUnlock('workstation-01')" class="px-4 py-1.5 text-xs bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-xl flex items-center gap-x-2">
+                            <i class="fa-solid fa-key"></i> <span>REMOTE UNLOCK</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- More devices... -->
+            </div>
+        </div>
+
+        <!-- Policies -->
+        <div class="bg-slate-900/70 border border-slate-800 rounded-3xl p-8 card">
+            <h2 class="text-2xl font-semibold mb-6 flex items-center gap-x-3"><i class="fa-solid fa-file-shield"></i> Active Policies</h2>
+            <div class="space-y-4 text-sm">
+                <div class="flex justify-between items-center"><span>Encryption + LUKS Escrow</span> <span class="text-emerald-400">ON</span></div>
+                <div class="flex justify-between items-center"><span>Strong Passwords</span> <span class="text-emerald-400">ON</span></div>
+                <div class="flex justify-between items-center"><span>USB Block (VID/PID)</span> <span class="text-emerald-400">ON</span></div>
+                <div class="flex justify-between items-center"><span>Bluetooth Restricted</span> <span class="text-emerald-400">ON</span></div>
+            </div>
+            <button onclick="applyAllPolicies()" class="mt-8 w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-2xl">Apply to All Devices</button>
+        </div>
+
+        <!-- Vault -->
+        <div class="lg:col-span-3 bg-slate-900/70 border border-slate-800 rounded-3xl p-8 card">
+            <h2 class="text-2xl font-semibold mb-6 flex items-center gap-x-3"><i class="fa-solid fa-key"></i> Vault • 3 Keys Escrowed</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 bg-slate-950/60 rounded-2xl">
+                    <div class="text-xs text-slate-500">workstation-01</div>
+                    <div class="font-mono text-sm">/dev/nvme0n1p3</div>
+                    <button onclick="queueUnlock('workstation-01')" class="mt-4 w-full py-2 text-sm bg-red-600 hover:bg-red-500 rounded-xl font-semibold">QUEUE REMOTE UNLOCK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function queueUnlock(device) {
+    alert(`🔓 Remote unlock queued for ${device}
+
+Agent will fetch command in < 60s and execute cryptsetup open with escrowed key.`);
+    // In real: fetch('/api/vault/unlock', {method:'POST', body: JSON.stringify({device_uuid: device})})
+}
+function applyAllPolicies() {
+    alert('✅ All policies pushed to fleet. Agents will apply within heartbeat interval.');
+}
+// Tailwind script
+console.log('%c[OpenMDM] Interactive dashboard ready (re-synced production)', 'color:#64748b');
+</script>
+</body>
+</html>
